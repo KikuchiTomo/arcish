@@ -5,6 +5,7 @@ import { morph } from '../shared/dom/morph.js';
 import { initI18n, t } from '../shared/i18n.js';
 import { FRAME, MSG, PALETTE_HOST, rpc } from '../shared/messages.js';
 import { SESSION, SIDEBAR_VIEW } from '../shared/storage-keys.js';
+import { missingShortcuts } from '../shared/shortcuts.js';
 import { debounce } from '../shared/text.js';
 import { installController } from './controller.js';
 import { installDragAndDrop } from './dnd.js';
@@ -180,3 +181,15 @@ installController(ctx);
 installDragAndDrop(ctx);
 installSwipe(ctx);
 render();
+
+// Shortcuts are set in another tab: check again whenever the sidebar comes back into view.
+async function checkShortcuts() {
+  const missing = await missingShortcuts();
+  const names = (list) => list.map((c) => c.name).join();
+  if (names(missing) === names(ui.missingShortcuts)) return;
+  ui.missingShortcuts = missing;
+  rerender();
+}
+checkShortcuts();
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && checkShortcuts());
+window.addEventListener('focus', checkShortcuts);

@@ -572,6 +572,9 @@
   "optShortcutsHint": {
     "message": "Shortcuts are managed by Chrome, so they never clash with pages."
   },
+  "optShortcutsMissing": {
+    "message": "Chrome did not assign these shortcuts. Set them on Chrome’s shortcuts page:"
+  },
   "optSidebarPosition": {
     "message": "Sidebar position"
   },
@@ -712,6 +715,12 @@
   },
   "shortcuts": {
     "message": "Keyboard shortcuts"
+  },
+  "shortcutsMissing": {
+    "message": "$1 keyboard shortcut(s) not assigned by Chrome"
+  },
+  "shortcutsSet": {
+    "message": "Set up"
   },
   "sidebarClose": {
     "message": "Close sidebar"

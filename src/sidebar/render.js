@@ -6,7 +6,7 @@ import { spaceColor } from '../config/colors.js';
 import { liveSource } from '../live-sources/index.js';
 import { t, timeAgo } from '../shared/i18n.js';
 import { folderIcon, icon } from '../shared/icons.js';
-import { NODE, SIDEBAR_VIEW, ZONE } from '../shared/storage-keys.js';
+import { LOCAL, NODE, SIDEBAR_VIEW, ZONE } from '../shared/storage-keys.js';
 import { escapeHtml as h } from '../shared/text.js';
 import { liveItemId } from '../shared/tree.js';
 import { displayUrl, faviconUrl, hostOf, isNewTabUrl, samePage, tabIcon } from '../shared/url.js';
@@ -214,11 +214,20 @@ function footer(model, ui) {
   </div>`;
 }
 
+// Chrome left some suggested shortcuts unassigned: say so until they are set or the notice is closed.
+function shortcutNotice(model, ui) {
+  if (!ui.missingShortcuts.length || model.local[LOCAL.SHORTCUT_NOTICE_DISMISSED]) return '';
+  return `<div class="notice" data-key="shortcut-notice" role="status" title="${h(ui.missingShortcuts.map((c) => c.description).join('\n'))}">
+    ${icon('command', 14)}<span class="txt">${h(t('shortcutsMissing', ui.missingShortcuts.length))}</span>
+    <button class="notice-btn" data-act="${ACT.SHORTCUTS_OPEN}">${h(t('shortcutsSet'))}</button>${btn(ACT.SHORTCUTS_DISMISS, 'x', 'dismiss', { size: 12 })}
+  </div>`;
+}
+
 // One space's content; also used to preview the neighbouring space during a swipe.
 export const renderSpacePane = spacePane;
 
 export function renderSidebar(model, ui) {
   if (!model.space) return `<div class="loading">${h(t('loading'))}</div>`;
   const body = ui.view === SIDEBAR_VIEW.LIBRARY ? libraryPane(model, ui) : spacePane(model, ui);
-  return `${top(model)}${favorites(model)}<div class="scroll" data-key="scroll">${body}</div>${media(model)}${footer(model, ui)}`;
+  return `${top(model)}${shortcutNotice(model, ui)}${favorites(model)}<div class="scroll" data-key="scroll">${body}</div>${media(model)}${footer(model, ui)}`;
 }

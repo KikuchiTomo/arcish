@@ -2,7 +2,7 @@
 // up in tables keyed by the element's data-act.
 import { PATHS } from '../config/defaults.js';
 import { MSG, PALETTE_MODE } from '../shared/messages.js';
-import { NODE, SIDEBAR_VIEW } from '../shared/storage-keys.js';
+import { LOCAL, NODE, SIDEBAR_VIEW } from '../shared/storage-keys.js';
 import { clearArchiveDialog, liveItemMenu, nodeMenu, plusMenu, spaceMenu, tabMenu } from './menus.js';
 import { LIBRARY_SECTION } from './library-sections.js';
 import { ACT } from './ui-state.js';
@@ -89,6 +89,12 @@ const ACTIONS = {
   [ACT.SEL_CLEAR]: ({ ui, render }) => {
     ui.selected.clear();
     render();
+  },
+  [ACT.SHORTCUTS_OPEN]: () => chrome.tabs.create({ url: PATHS.shortcuts }),
+  [ACT.SHORTCUTS_DISMISS]: ({ model, render }) => {
+    model.local[LOCAL.SHORTCUT_NOTICE_DISMISSED] = true; // shown at once; storage follows
+    render();
+    return chrome.storage.local.set({ [LOCAL.SHORTCUT_NOTICE_DISMISSED]: true });
   },
 };
 

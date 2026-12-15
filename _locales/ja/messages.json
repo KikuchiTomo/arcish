@@ -572,6 +572,9 @@
   "optShortcutsHint": {
     "message": "ショートカットは Chrome が管理するので、ページの操作とぶつかりません。"
   },
+  "optShortcutsMissing": {
+    "message": "次のショートカットは Chrome に割り当てられていません。Chrome のショートカット設定で設定してください。"
+  },
   "optSidebarPosition": {
     "message": "サイドバーの位置"
   },
@@ -712,6 +715,12 @@
   },
   "shortcuts": {
     "message": "キーボードショートカット"
+  },
+  "shortcutsMissing": {
+    "message": "ショートカットが $1 個割り当てられていません"
+  },
+  "shortcutsSet": {
+    "message": "設定する"
   },
   "sidebarClose": {
     "message": "サイドバーを閉じる"
