@@ -500,6 +500,12 @@
   "optGithubTokenHint": {
     "message": "Stored only on this device. Needed for private repositories and @me queries."
   },
+  "optGrain": {
+    "message": "Grain"
+  },
+  "optGrainHint": {
+    "message": "Noise over the sidebar background. 0% turns it off."
+  },
   "optImport": {
     "message": "Import"
   },
@@ -622,6 +628,12 @@
   },
   "optTabAuthority_pinned": {
     "message": "Pinned tabs only"
+  },
+  "optTint": {
+    "message": "Color strength"
+  },
+  "optTintHint": {
+    "message": "How strongly the space color tints the sidebar. 100% is the default."
   },
   "optTitle": {
     "message": "Arcish settings"

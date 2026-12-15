@@ -21,7 +21,9 @@
   --panel: rgba(255, 255, 255, 0.92);
   --panel-fg: #1e1b29;
   --panel-line: rgba(0, 0, 0, 0.08);
-  --bg: color-mix(in oklab, var(--space) 30%, #ece9ef);
+  --tint: 1; /* settings: strength of the space colour; set from script */
+  --grain: 0.5; /* settings: film grain opacity; set from script */
+  --bg: color-mix(in oklab, var(--space) calc(30% * var(--tint)), #ece9ef);
   --radius: 10px;
   --indent: 20px; /* per nesting level */
   color-scheme: light;
@@ -43,7 +45,7 @@
   --folder-line: color-mix(in oklab, var(--space) 45%, #f1eef8);
   --folder-face: color-mix(in oklab, var(--space) 30%, #2a2733);
   --folder-back: color-mix(in oklab, var(--space) 22%, #1f1d26);
-  --bg: color-mix(in oklab, var(--space) 24%, #131218);
+  --bg: color-mix(in oklab, var(--space) calc(24% * var(--tint)), #131218);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -63,7 +65,7 @@
   --folder-line: color-mix(in oklab, var(--space) 45%, #f1eef8);
   --folder-face: color-mix(in oklab, var(--space) 30%, #2a2733);
   --folder-back: color-mix(in oklab, var(--space) 22%, #1f1d26);
-  --bg: color-mix(in oklab, var(--space) 24%, #131218);
+  --bg: color-mix(in oklab, var(--space) calc(24% * var(--tint)), #131218);
     color-scheme: dark;
   }
 }
@@ -112,7 +114,7 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: var(--grain);
   mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

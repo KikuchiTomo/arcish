@@ -23,10 +23,14 @@ const ui = createUiState();
 let language;
 let renderHeld = false;
 
-// The stylesheet derives every tint from this one custom property.
+// The stylesheet derives every tint from these custom properties.
 function applyColor(color) {
-  document.documentElement.style.setProperty('--space', color);
-  document.documentElement.dataset.scheme = model.settings.colorScheme;
+  const root = document.documentElement;
+  const { colorScheme, grain, tint } = model.settings;
+  root.style.setProperty('--space', color);
+  root.style.setProperty('--grain', String(grain / 100));
+  root.style.setProperty('--tint', String(tint / 100));
+  root.dataset.scheme = colorScheme;
 }
 
 function render() {

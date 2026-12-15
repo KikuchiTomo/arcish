@@ -212,3 +212,14 @@ test('a shortcut Chrome did not assign shows a notice until it is set or dismiss
   assert.equal(h.fake.api.storage.local.data.shortcutNoticeDismissed, true);
   h.fake.shortcuts['command-bar'] = 'Alt+T';
 });
+
+test('grain and color strength settings reach the stylesheet', async () => {
+  const style = document.documentElement.style;
+  assert.equal(style.getPropertyValue('--grain'), '0.5');
+  assert.equal(style.getPropertyValue('--tint'), '1');
+  await h.settings.update({ grain: 0, tint: 150 });
+  await settle();
+  assert.equal(style.getPropertyValue('--grain'), '0');
+  assert.equal(style.getPropertyValue('--tint'), '1.5');
+  await h.settings.update({ grain: 50, tint: 100 });
+});
