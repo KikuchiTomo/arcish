@@ -17,6 +17,7 @@ export function createUiState() {
     expandedLive: new Set(), // live folders showing all their entries
     shownSpaceId: null, // what is on screen, to animate changes
     shownView: null,
+    missingShortcuts: [], // commands whose suggested key Chrome did not assign
   };
 }
 
@@ -57,6 +58,8 @@ export const ACT = Object.freeze({
   SEL_ARCHIVE: 'sel-archive',
   SEL_CLOSE: 'sel-close',
   SEL_CLEAR: 'sel-clear',
+  SHORTCUTS_OPEN: 'shortcuts-open',
+  SHORTCUTS_DISMISS: 'shortcuts-dismiss',
 });
 
 // data-drop values

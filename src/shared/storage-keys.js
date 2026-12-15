@@ -10,6 +10,7 @@ import './protocol.js';
 //   liveCache    { [folderId]: { items, lastFetched, error } }
 //   tabSnapshot  [{ url, spaceId }] — restores space membership after a restart
 //   bindingsBackup { [nodeId]: { tabId, url } } — restores item <-> tab bindings after an extension update
+//   shortcutNoticeDismissed  true once the user closed the "shortcuts not set" notice
 export const { LOCAL } = globalThis.__arcishProtocol;
 
 export const SESSION = Object.freeze({

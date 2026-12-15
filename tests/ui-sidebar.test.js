@@ -188,3 +188,27 @@ test('a settings change re-renders without a reload', async () => {
   await settle();
   assert.equal(document.documentElement.dataset.scheme, 'dark');
 });
+
+test('a shortcut Chrome did not assign shows a notice until it is set or dismissed', async () => {
+  const focus = async () => {
+    window.dispatchEvent(new window.Event('focus'));
+    await settle();
+  };
+  assert.equal(row('.notice'), null);
+  h.fake.shortcuts['command-bar'] = '';
+  await focus();
+  assert.ok(row('.notice'));
+  assert.match(row('.notice').title, /command-bar/);
+
+  h.fake.shortcuts['command-bar'] = 'Alt+K';
+  await focus();
+  assert.equal(row('.notice'), null);
+
+  h.fake.shortcuts['command-bar'] = '';
+  await focus();
+  click(row('.notice [data-act="shortcuts-dismiss"]'));
+  await settle();
+  assert.equal(row('.notice'), null);
+  assert.equal(h.fake.api.storage.local.data.shortcutNoticeDismissed, true);
+  h.fake.shortcuts['command-bar'] = 'Alt+T';
+});

@@ -90,6 +90,7 @@
       BINDINGS_BACKUP: 'bindingsBackup',
       LAST_SPACE: 'lastSpaceId',
       INITIALIZED: 'initialized',
+      SHORTCUT_NOTICE_DISMISSED: 'shortcutNoticeDismissed',
     }),
     // How long the in-page overlay may take to load before falling back to a window.
     PALETTE_READY_TIMEOUT_MS: 900,

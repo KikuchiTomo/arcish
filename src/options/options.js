@@ -13,6 +13,7 @@ import { morph } from '../shared/dom/morph.js';
 import { formatMinutes, initI18n, t } from '../shared/i18n.js';
 import { icon } from '../shared/icons.js';
 import { MSG, rpc } from '../shared/messages.js';
+import { missingShortcuts } from '../shared/shortcuts.js';
 import { LOCAL, SPACE_MODE, TAB_AUTHORITY } from '../shared/storage-keys.js';
 import { escapeHtml as h, spaceLabel, uid } from '../shared/text.js';
 
@@ -21,6 +22,7 @@ const BOOST_PARAM = 'boost';
 const app = document.getElementById('app');
 let state = {};
 let status = '';
+let unassigned = []; // commands whose suggested key Chrome did not assign
 
 const settingsNow = () => ({ ...DEFAULT_SETTINGS, ...state[LOCAL.SETTINGS] });
 const spacesNow = () => state[LOCAL.SPACES] || [];
@@ -71,10 +73,15 @@ function boostsPanel() {
     <div class="toolbar"><input type="text" class="grow" data-boost-host placeholder="example.com"><button class="btn" data-boost-add>${icon('plus', 15)} ${h(t('optBoostsAdd'))}</button></div>`;
 }
 
+function shortcutWarning() {
+  if (!unassigned.length) return '';
+  return `<div class="hint warn">${h(t('optShortcutsMissing'))}<ul>${unassigned.map((c) => `<li>${h(c.description)}</li>`).join('')}</ul></div>`;
+}
+
 function dataPanel() {
   return `<div class="field"><div class="label"><div>${h(t('optBackup'))}</div><div class="hint">${h(t('optBackupHint'))}</div></div>
       <div class="buttons"><button class="btn" data-export>${h(t('optExport'))}</button><button class="btn" data-import>${h(t('optImport'))}</button></div></div>
-    <div class="field"><div class="label"><div>${h(t('shortcuts'))}</div><div class="hint">${h(t('optShortcutsHint'))}</div></div>
+    <div class="field"><div class="label"><div>${h(t('shortcuts'))}</div><div class="hint">${h(t('optShortcutsHint'))}</div>${shortcutWarning()}</div>
       <button class="btn" data-open-url="${h(PATHS.shortcuts)}">${h(t('optOpenChromeSettings'))}</button></div>
     ${status ? `<div class="status">${h(status)}</div>` : ''}
     <input type="file" accept="application/json" data-import-file hidden>`;
@@ -263,6 +270,13 @@ app.addEventListener('click', (e) => {
 
 window.addEventListener('hashchange', render);
 
+// Shortcuts are set on another page: check again whenever this one regains focus.
+async function checkShortcuts() {
+  unassigned = await missingShortcuts();
+  render();
+}
+window.addEventListener('focus', checkShortcuts);
+
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area !== 'local') return;
   const previous = settingsNow().language;
@@ -281,5 +295,6 @@ async function openRequestedBoost() {
 
 state = await chrome.storage.local.get([LOCAL.SETTINGS, LOCAL.SPACES, LOCAL.BOOSTS]);
 await initI18n();
+unassigned = await missingShortcuts();
 render();
 await openRequestedBoost();

@@ -37,6 +37,9 @@ export function createFakeChrome() {
   const badge = { text: '' };
   const downloads = []; // DownloadItem-like objects shown by the Library
   const opened = []; // download ids opened
+  // Keyboard commands: suggested keys from the manifest, and what Chrome assigned.
+  const manifest = { commands: { 'command-bar': { suggested_key: { default: 'Alt+T' } }, 'copy-url': {} } };
+  const shortcuts = { 'command-bar': 'Alt+T', 'copy-url': '' };
 
   const tabsOf = (windowId) => [...tabs.values()].filter((t) => t.windowId === windowId).sort((a, b) => a.index - b.index);
   const reindex = (windowId) => tabsOf(windowId).forEach((t, i) => (t.index = i));
@@ -71,10 +74,12 @@ export function createFakeChrome() {
     storage: { local: storageArea('local', storageChanged), session: storageArea('session', storageChanged), onChanged: storageChanged },
     runtime: {
       getURL: (path) => `chrome-extension://fake/${path.replace(/^\//, '')}`,
+      getManifest: () => structuredClone(manifest),
       openOptionsPage: async () => {},
       onMessage: event(),
       sendMessage: async (message) => (messageHandler ? messageHandler(message) : undefined),
     },
+    commands: { getAll: async () => Object.entries(shortcuts).map(([name, shortcut]) => ({ name, shortcut, description: name })) },
     bookmarks: { search: async () => [] },
     downloads: { search: async () => downloads, getFileIcon: async () => null, open: async (id) => void opened.push(id), show: () => {}, onCreated: event(), onChanged: event(), onErased: event() },
     history: { search: async () => [] },
@@ -241,5 +246,5 @@ export function createFakeChrome() {
     }
   }
 
-  return { api, addWindow, addTab, tabs, windows, groups, sent, badge, downloads, opened, tab: (id) => tabs.get(id), tabsOf, tabsChanged, routeMessages: (handler) => void (messageHandler = handler) };
+  return { api, addWindow, addTab, tabs, windows, groups, sent, badge, downloads, opened, shortcuts, tab: (id) => tabs.get(id), tabsOf, tabsChanged, routeMessages: (handler) => void (messageHandler = handler) };
 }
