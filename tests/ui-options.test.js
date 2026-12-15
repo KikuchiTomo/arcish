@@ -93,3 +93,13 @@ test('boosts list CSS and zaps; a zap can be removed', async () => {
   await settle();
   assert.deepEqual(h.store.local[h.LOCAL.BOOSTS]['example.com'].zaps, ['.banner']);
 });
+
+test('the data section lists shortcuts Chrome did not assign', async () => {
+  await go('data');
+  assert.equal(app.querySelector('.hint.warn'), null);
+  h.fake.shortcuts['command-bar'] = '';
+  window.dispatchEvent(new window.Event('focus'));
+  await settle();
+  assert.deepEqual([...app.querySelectorAll('.hint.warn li')].map((li) => li.textContent), ['command-bar']);
+  h.fake.shortcuts['command-bar'] = 'Alt+T';
+});
