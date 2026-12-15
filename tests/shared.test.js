@@ -10,6 +10,7 @@ const text = await import('../src/shared/text.js');
 const tree = await import('../src/shared/tree.js');
 const { KeyedMutex } = await import('../src/background/core/mutex.js');
 const { folderIcon } = await import('../src/shared/icons.js');
+const { unassignedCommands } = await import('../src/shared/shortcuts.js');
 
 test('parseFeed reads RSS 2.0 with CDATA and entities', () => {
   const feed = parseFeed(`<rss><channel><title>Blog &amp; Co</title>
@@ -134,4 +135,12 @@ test('folder icon: the mark leans with the front face when the folder is open', 
     assert.deepEqual(closed.match(/[a-zA-Z]+(?=\()/g), open.match(/[a-zA-Z]+(?=\()/g));
   }
   assert.equal(transform(folderIcon({ open: true })), undefined, 'no mark, nothing to lean');
+});
+
+test('unassignedCommands lists only suggested keys Chrome left empty', () => {
+  const manifest = { a: { suggested_key: { default: 'Alt+A' } }, b: { suggested_key: { default: 'Alt+B' } }, c: {} };
+  const registered = [{ name: 'a', shortcut: '' }, { name: 'b', shortcut: '⌥B' }, { name: 'c', shortcut: '' }];
+  assert.deepEqual(unassignedCommands(manifest, registered), ['a']);
+  assert.deepEqual(unassignedCommands(manifest, []), ['a', 'b']);
+  assert.deepEqual(unassignedCommands(undefined, registered), []);
 });
