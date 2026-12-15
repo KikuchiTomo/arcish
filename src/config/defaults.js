@@ -30,6 +30,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   liveRefreshMinutes: 15,
   githubToken: '',
   newTabsOnTop: true,
+  grain: 50, // film grain over the sidebar, % (0 = none)
+  tint: 100, // strength of the space colour in the sidebar background, % of the default
   atcRules: [], // [{ id, pattern, spaceId }]
 });
 
