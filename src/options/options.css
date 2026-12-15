@@ -198,6 +198,21 @@ textarea {
 input[type='number'] {
   width: 110px;
 }
+.range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.range input {
+  width: 180px;
+  accent-color: var(--accent);
+}
+.range output {
+  min-width: 5ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
 select {
   appearance: none;
   padding-right: 34px;

@@ -500,6 +500,12 @@
   "optGithubTokenHint": {
     "message": "この端末にのみ保存されます。非公開リポジトリと @me クエリに必要です。"
   },
+  "optGrain": {
+    "message": "グレイン"
+  },
+  "optGrainHint": {
+    "message": "サイドバーの背景に重ねるノイズの量です。0% でなくなります。"
+  },
   "optImport": {
     "message": "インポート"
   },
@@ -622,6 +628,12 @@
   },
   "optTabAuthority_pinned": {
     "message": "固定タブだけ上書き"
+  },
+  "optTint": {
+    "message": "色の濃さ"
+  },
+  "optTintHint": {
+    "message": "サイドバーの背景に Space の色をどれだけ混ぜるかです。100% が標準です。"
   },
   "optTitle": {
     "message": "Arcish 設定"

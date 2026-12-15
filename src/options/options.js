@@ -96,6 +96,8 @@ const SECTIONS = () => [
     fields: [
       { key: 'language', type: 'select', labelKey: 'optLanguage', options: [option(AUTO_LOCALE, t('optLanguageAuto')), ...SUPPORTED_LOCALES.map((l) => option(l.code, l.label))] },
       { key: 'colorScheme', type: 'segmented', labelKey: 'optColorScheme', options: keyed('optScheme', COLOR_SCHEMES) },
+      { key: 'tint', type: 'range', labelKey: 'optTint', hintKey: 'optTintHint', min: 0, max: 200, step: 10 },
+      { key: 'grain', type: 'range', labelKey: 'optGrain', hintKey: 'optGrainHint', min: 0, max: 100, step: 5 },
       { key: 'searchEngine', type: 'select', labelKey: 'optSearchEngine', options: [...Object.entries(SEARCH_ENGINES).map(([id, e]) => option(id, e.name)), option(CUSTOM_ENGINE, t('optSearchCustom'))] },
       { key: 'customSearch', type: 'text', labelKey: 'optCustomSearch', hint: t('optCustomSearchHint', QUERY_TOKEN), showIf: (s) => s.searchEngine === CUSTOM_ENGINE },
       { key: 'newTabsOnTop', type: 'toggle', labelKey: 'optNewTabsOnTop' },
@@ -157,6 +159,8 @@ const CONTROLS = {
   segmented: (f, value) => radios(f, value, 'segmented', (o) => `<span>${h(o.label)}</span>`),
   cards: (f, value) => radios(f, value, 'cards', (o) => `<span class="card-title">${h(o.label)}</span><span class="card-hint">${h(o.hint)}</span>`),
   toggle: (f, value) => `<input type="checkbox" class="switch" data-setting="${f.key}" ${value ? 'checked' : ''}>`,
+  range: (f, value) =>
+    `<div class="range"><input type="range" data-setting="${f.key}" data-numeric value="${h(value)}" min="${f.min}" max="${f.max}" step="${f.step}"><output>${h(value)}%</output></div>`,
   number: (f, value) => `<input type="number" data-setting="${f.key}" data-numeric value="${h(value)}" min="${f.min ?? 0}">`,
   text: (f, value) => `<input type="text" data-setting="${f.key}" value="${h(value)}">`,
   password: (f, value) => `<input type="password" data-setting="${f.key}" value="${h(value)}" autocomplete="off">`,
@@ -209,6 +213,11 @@ function readControl(el) {
   if (el.type === 'checkbox') return el.checked;
   return 'numeric' in el.dataset ? Number(el.value) : el.value;
 }
+
+// A slider shows its value while it moves; the setting is saved on release ("change").
+app.addEventListener('input', (e) => {
+  if (e.target.type === 'range') e.target.nextElementSibling.value = `${e.target.value}%`;
+});
 
 app.addEventListener('change', async (e) => {
   const el = e.target;

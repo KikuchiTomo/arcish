@@ -103,3 +103,17 @@ test('the data section lists shortcuts Chrome did not assign', async () => {
   assert.deepEqual([...app.querySelectorAll('.hint.warn li')].map((li) => li.textContent), ['command-bar']);
   h.fake.shortcuts['command-bar'] = 'Alt+T';
 });
+
+test('grain and color strength are sliders saved as numbers', async () => {
+  await go('general');
+  const grain = control('grain');
+  assert.equal(grain.type, 'range');
+  assert.equal(grain.value, '50');
+  grain.value = '20';
+  grain.dispatchEvent(new window.Event('input', { bubbles: true }));
+  assert.equal(grain.nextElementSibling.value, '20%');
+  await change(grain, '20');
+  assert.equal(h.store.settings.grain, 20);
+  await change(control('tint'), '160');
+  assert.equal(h.store.settings.tint, 160);
+});
